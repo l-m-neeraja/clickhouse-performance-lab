@@ -1,0 +1,29 @@
+version: 1
+
+setup:
+  description: "Set up environment and start ClickHouse"
+  commands:
+    - pip install -r requirements.txt
+    - docker compose -f docker/docker-compose.yml up -d
+    - sleep 30
+
+ingestion:
+  description: "Ingest data into ClickHouse and DuckDB"
+  commands:
+    - python scripts/ingest_clickhouse.py
+    - python scripts/ingest_duckdb.py
+
+baseline_benchmark:
+  description: "Run baseline performance benchmarks"
+  commands:
+    - python scripts/run_baseline_benchmarks.py
+
+optimized_benchmark:
+  description: "Run optimized ClickHouse benchmarks"
+  commands:
+    - python scripts/run_optimized_benchmarks.py
+
+validation:
+  description: "Validate materialized view correctness"
+  commands:
+    - python scripts/validate_materialized_view.py
